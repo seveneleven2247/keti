@@ -1,0 +1,1506 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AI 辅助开发工程化培训 · Workspace / IDE AI / Codex CLI / OpenSpec</title>
+  <link rel="stylesheet" href="styles.css" />
+
+</head>
+<body>
+  <main id="deck">
+    <section class="slide accent" data-title="AI 辅助开发工程化实战">
+      <div class="chrome"><span>Internal Training</span><span></span></div>
+      <div class="cover-layout">
+        <div class="kicker">AI-assisted development engineering</div>
+        <h1 class="cover-title">AI 辅助开发<br><span class="emphasis">工程化实战</span></h1>
+        <div class="cover-footer">
+          <p class="lead">从个人 Workspace、IDE AI 协作、Codex CLI Agent 自动化，到 Spec / OpenSpec 驱动交付：把 AI 从“生成代码的工具”升级为可执行、可验证、可审查、可演进的工程体系。</p>
+          <div class="deck-meta">Workspace · IDE AI · Codex CLI · OpenSpec</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide">
+      <div class="chrome"><span>Definition</span><span>02 / 12</span></div>
+      <div class="grid-2">
+        <div>
+          <div class="kicker">What we mean</div>
+          <h2>个人 workspace<br>不是一个编辑器</h2>
+          <div class="big-line"></div>
+          <p class="lead">它是一个开发者每天围绕一个 repo 完成需求、改代码、跑测试、提交 PR 所依赖的本地或云端工具集合。</p>
+        </div>
+        <div class="image-frame hero-img">
+          <img src="images/01-workspace-overview.png" alt="三种 workspace 总览图">
+        </div>
+      </div>
+    </section>
+
+    <section class="slide">
+      <div class="chrome"><span>Core Difference</span><span>03 / 12</span></div>
+      <div class="kicker">Three equations</div>
+      <h2>核心区别不是工具名，<br>而是谁在执行</h2>
+      <div class="formula">
+        <div>
+          <div class="eq">人 + IDE + 终端 + 本地环境</div>
+          <p class="body formula-note">传统人工开发：人是主执行器。</p>
+        </div>
+        <div>
+          <div class="eq">人 + IDE + AI 侧边栏 + 本地环境</div>
+          <p class="body formula-note">IDE AI 辅助：AI 嵌入人的工作流。</p>
+        </div>
+        <div>
+          <div class="eq">人 + Agent Session + 终端工具链 + sandbox</div>
+          <p class="body formula-note">CLI Agent：AI 成为受控执行者。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide">
+      <div class="chrome"><span>Mode 01</span><span>04 / 12</span></div>
+      <div class="grid-2 reverse">
+        <div class="image-frame hero-img">
+          <img src="images/02-human-workspace.png" alt="传统人工开发 workspace">
+        </div>
+        <div>
+          <div class="kicker">Traditional</div>
+          <h2>传统人工开发：<br>工具是被动的</h2>
+          <div class="point-list">
+            <div class="point"><div class="num">01</div><p>IDE 提供补全、跳转、重构；开发者负责理解需求、写代码、调试和提交。</p></div>
+            <div class="point"><div class="num">02</div><p>验证依赖人主动执行：<code>make test</code>、lint、build、e2e。</p></div>
+            <div class="point"><div class="num">03</div><p>最重要的工程资产是清晰代码结构、可运行环境、测试和文档。</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide">
+      <div class="chrome"><span>Mode 02</span><span>05 / 12</span></div>
+      <div class="grid-2">
+        <div>
+          <div class="kicker">IDE AI</div>
+          <h2>IDE AI 辅助：<br>AI 是 pair programmer</h2>
+          <div class="point-list">
+            <div class="point"><div class="num">01</div><p>AI 主要做补全、解释、生成测试、局部修改和多文件 edit。</p></div>
+            <div class="point"><div class="num">02</div><p>上下文来自当前文件、选中代码、workspace 索引、终端输出和显式引用。</p></div>
+            <div class="point"><div class="num">03</div><p>人的工作变成指定意图、挑选结果、修正生成内容、决定是否接受。</p></div>
+          </div>
+        </div>
+        <div class="image-frame hero-img">
+          <img src="images/03-ide-ai-workspace.png" alt="IDE AI 辅助 workspace">
+        </div>
+      </div>
+    </section>
+
+    <section class="slide">
+      <div class="chrome"><span>Mode 03</span><span>06 / 12</span></div>
+      <div class="grid-2 reverse">
+        <div class="image-frame hero-img">
+          <img src="images/04-cli-agent-workspace.png" alt="CLI Agent workspace">
+        </div>
+        <div>
+          <div class="kicker">CLI Agent</div>
+          <h2>CLI Agent：<br>workspace 变成运行场</h2>
+          <div class="point-list">
+            <div class="point"><div class="num">01</div><p>Agent 需要能读代码、写文件、跑命令、观察失败并继续修复。</p></div>
+            <div class="point"><div class="num">02</div><p>上下文扩展到整个 repo、命令输出、测试结果、Git diff、MCP 和指令文件。</p></div>
+            <div class="point"><div class="num">03</div><p>人的主要动作变成写任务规格、设置边界、检查 diff、验收结果。</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide">
+      <div class="chrome"><span>Comparison Matrix</span><span>07 / 12</span></div>
+      <div class="kicker">How to read the matrix</div>
+      <h2>三种模式的差异，<br>要从 workspace 层看</h2>
+      <div class="table">
+        <div class="head">层级</div><div class="head">传统人工</div><div class="head">IDE AI 辅助</div><div class="head">CLI Agent</div>
+        <div class="rowhead">主入口</div><div>IDE / 编辑器</div><div>AI IDE / 插件</div><div>Terminal / Agent CLI</div>
+        <div class="rowhead">代码编辑</div><div>人手写代码</div><div>AI 生成，人确认</div><div>Agent 改文件，人审查</div>
+        <div class="rowhead">上下文</div><div>当前文件 + 人脑</div><div>IDE 索引 + 显式引用</div><div>repo + shell + diff + MCP</div>
+        <div class="rowhead">验证</div><div>人手动跑</div><div>人主导，AI 解释</div><div>Agent 自动循环</div>
+        <div class="rowhead">风险</div><div>人写错</div><div>接受错误建议</div><div>越权、误改、危险命令</div>
+      </div>
+    </section>
+
+    <section class="slide">
+      <div class="chrome"><span>Safety</span><span>08 / 12</span></div>
+      <div class="grid-2">
+        <div>
+          <div class="kicker">Boundaries</div>
+          <h2>Agent workspace<br>必须先设计边界</h2>
+          <div class="point-list">
+            <div class="point"><div class="num">01</div><p><code>sandbox</code> 决定文件和命令能触达哪里。</p></div>
+            <div class="point"><div class="num">02</div><p><code>approval mode</code> 决定危险操作是否必须询问。</p></div>
+            <div class="point"><div class="num">03</div><p><code>git worktree</code> 决定多任务是否互相污染。</p></div>
+          </div>
+        </div>
+        <div class="image-frame hero-img">
+          <img src="images/05-agent-safety.png" alt="Agent 安全边界">
+        </div>
+      </div>
+    </section>
+
+    <section class="slide">
+      <div class="chrome"><span>Minimum Kit</span><span>09 / 12</span></div>
+      <div class="grid-2 reverse">
+        <div class="image-frame hero-img">
+          <img src="images/06-minimum-kit.png" alt="中小团队最低配置工具箱">
+        </div>
+        <div>
+          <div class="kicker">Team setup</div>
+          <h2>中小团队不要直接 vibe，<br>先把工具箱补齐</h2>
+          <div class="pill-row">
+            <span class="pill">README</span>
+            <span class="pill">make dev</span>
+            <span class="pill">make test</span>
+            <span class="pill">make lint</span>
+            <span class="pill">AGENTS.md</span>
+            <span class="pill">scripts/check.sh</span>
+            <span class="pill">git worktree</span>
+            <span class="pill">sandbox</span>
+            <span class="pill">PR checklist</span>
+          </div>
+          <p class="lead minimum-kit-note">最低标准不是“装一个 AI 工具”，而是让人和 Agent 都能启动、验证、回滚、审计。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide">
+      <div class="chrome"><span>When To Use</span><span>10 / 12</span></div>
+      <div class="kicker">Practical boundary</div>
+      <h2>哪些任务适合 Agent，<br>哪些不适合直接 vibe</h2>
+      <div class="grid-3 card-grid">
+        <div class="tile">
+          <div>
+            <div class="label">Good fit</div>
+            <h3>边界明确的小功能</h3>
+          </div>
+          <p>输入、输出、测试路径清楚，Agent 可以独立跑验证。</p>
+        </div>
+        <div class="tile">
+          <div>
+            <div class="label">Good fit</div>
+            <h3>bug 修复 / 测试补齐</h3>
+          </div>
+          <p>有失败现象、日志、测试结果，适合循环定位和修复。</p>
+        </div>
+        <div class="tile dark-tile">
+          <div>
+            <div class="label">Avoid</div>
+            <h3>高风险或模糊需求</h3>
+          </div>
+          <p>核心架构、安全敏感、支付权限、生产事故、需求高度模糊，不适合直接交给 Agent。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide">
+      <div class="chrome"><span>Speaker Notes</span><span>11 / 12</span></div>
+      <div class="kicker">How to teach this section</div>
+      <h2>讲这节时，<br>不要只讲工具变多了</h2>
+      <div class="point-list speaker-notes">
+        <div class="point"><div class="num">01</div><p>先让听众回忆：每天打开 repo 后，哪些工具必须同时可用？</p></div>
+        <div class="point"><div class="num">02</div><p>再讲 IDE AI 为什么只是把 AI 嵌进人的工作流，不是完整工程闭环。</p></div>
+        <div class="point"><div class="num">03</div><p>最后强调 CLI Agent 的 workspace 要求：权限边界、任务隔离、一键验证、审计记录。</p></div>
+      </div>
+    </section>
+
+    <section class="slide accent">
+      <div class="chrome"><span>Takeaway</span><span>12 / 12</span></div>
+      <div class="closing-layout">
+        <h2 class="closing-title">人的职责正在迁移</h2>
+        <div class="stack">
+          <div class="closing-rule">
+            <h3>传统模式</h3>
+            <p class="lead">人亲手执行。</p>
+          </div>
+          <div class="closing-rule">
+            <h3>IDE AI 模式</h3>
+            <p class="lead">人判断和组合 AI 结果。</p>
+          </div>
+          <div class="closing-rule">
+            <h3>CLI Agent 模式</h3>
+            <p class="lead">人定义边界、提供上下文、审查 diff、决定合并。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide accent" data-title="IDE + AI 开发最佳实践">
+      <div class="chrome"><span>Section 02</span><span></span></div>
+      <div class="section-title-layout">
+        <div>
+          <div class="kicker">IDE + AI best practices</div>
+          <h1>IDE + AI<br><span class="emphasis">开发最佳实践</span></h1>
+          <div class="cover-footer">
+            <p class="lead">最佳用法不是“让 AI 替你写代码”，而是把它当成嵌入 IDE 的高级结对程序员。</p>
+          </div>
+        </div>
+        <div class="section-number">02</div>
+      </div>
+    </section>
+
+    <section class="slide" data-title="推荐的人机分工">
+      <div class="chrome"><span>Human / AI split</span><span></span></div>
+      <div class="kicker">Responsibility</div>
+      <h2>AI 可以加速“写”和“查”，<br>但不能替代“判断”和“负责”</h2>
+      <div class="responsibility-grid">
+        <div class="role-card">
+          <h3>人负责</h3>
+          <ul>
+            <li>判断业务意图、边界和优先级</li>
+            <li>决定架构取舍、接口契约、数据模型和安全边界</li>
+            <li>控制改动范围、确认设计一致性</li>
+            <li>判断可维护性、安全性和长期演进风险</li>
+          </ul>
+        </div>
+        <div class="role-card ai">
+          <h3>AI 适合负责</h3>
+          <ul>
+            <li>总结需求、列出不明确点、生成验收标准草案</li>
+            <li>找相关代码、解释现有实现、对比方案</li>
+            <li>补全样板代码、局部实现、多文件小改动</li>
+            <li>生成测试、解释失败日志、找明显 bug 和测试缺口</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide" data-title="个人开发者 6 步工作流">
+      <div class="chrome"><span>Developer workflow</span><span></span></div>
+      <div class="kicker">6-step loop</div>
+      <h2>把日常开发拆成<br>可控的小闭环</h2>
+      <div class="workflow-steps">
+        <div class="workflow-step"><div class="step-id">01</div><h3>理解代码</h3><p>先让 AI 找文件、讲调用链，不要立刻改。</p></div>
+        <div class="workflow-step"><div class="step-id">02</div><h3>明确任务</h3><p>写清目标、范围、约束、接口、验收和输出。</p></div>
+        <div class="workflow-step"><div class="step-id">03</div><h3>给计划</h3><p>先要修改计划和风险点，再决定是否执行。</p></div>
+        <div class="workflow-step"><div class="step-id">04</div><h3>小步修改</h3><p>一次 AI diff 控制在 100-300 行内。</p></div>
+        <div class="workflow-step"><div class="step-id">05</div><h3>自动验证</h3><p>跑 lint、test、typecheck、build。</p></div>
+        <div class="workflow-step"><div class="step-id">06</div><h3>双重 review</h3><p>AI 先查明显问题，人做最终验收。</p></div>
+      </div>
+    </section>
+
+    <section class="slide" data-title="先理解，不要立刻改">
+      <div class="chrome"><span>Context first</span><span></span></div>
+      <div class="grid-2">
+        <div>
+          <div class="kicker">Prompt pattern</div>
+          <h2>第一问：<br>先建立共同上下文</h2>
+          <div class="point-list">
+            <div class="point"><div class="num">01</div><p>要求 AI 先不要修改代码。</p></div>
+            <div class="point"><div class="num">02</div><p>让它找关键文件、调用链、现有逻辑和最小改动点。</p></div>
+            <div class="point"><div class="num">03</div><p>上下文明确后，再进入计划和修改。</p></div>
+          </div>
+        </div>
+        <div class="prompt-card">先不要修改代码。请基于当前代码库分析：
+1. 登录相关代码在哪些文件？
+2. 请求从前端到后端的调用链路是什么？
+3. 现有认证、鉴权、token 刷新逻辑分别在哪里？
+4. 如果我要增加手机号登录，最小改动点有哪些？</div>
+      </div>
+    </section>
+
+    <section class="slide" data-title="给 AI 明确边界">
+      <div class="chrome"><span>Prompt boundary</span><span></span></div>
+      <div class="kicker">6 fields</div>
+      <h2>好的 prompt，<br>要给 AI 可执行边界</h2>
+      <div class="grid-3 card-grid">
+        <div class="tile"><div><div class="label">01</div><h3>目标 + 范围</h3></div><p>要实现什么；只允许改哪些文件，哪些文件不能改。</p></div>
+        <div class="tile"><div><div class="label">02</div><h3>约束 + 接口</h3></div><p>技术栈、代码风格、兼容性、输入输出、错误码和 API contract。</p></div>
+        <div class="tile"><div><div class="label">03</div><h3>验收 + 输出</h3></div><p>必须通过哪些测试；希望 AI 输出方案、diff、测试还是说明。</p></div>
+      </div>
+    </section>
+
+    <section class="slide" data-title="小步生成，不要一次性大改">
+      <div class="chrome"><span>Small diffs</span><span></span></div>
+      <div class="kicker">Diff discipline</div>
+      <h2>AI 适合小闭环，<br>不适合一次重构整个系统</h2>
+      <div class="table">
+        <div class="head">适合</div><div class="head">不适合</div><div class="head">控制原则</div><div class="head">下一步</div>
+        <div>单个函数实现</div><div>整个系统重构</div><div>100-300 行 diff</div><div>超过就先拆任务</div>
+        <div>小范围 bug fix</div><div>模糊需求直接实现</div><div>先计划后执行</div><div>明确文件范围</div>
+        <div>生成测试</div><div>无人 review 的权限/支付/删除逻辑</div><div>测试先行</div><div>人确认测试语义</div>
+        <div>局部重构</div><div>无上下文改核心架构</div><div>行为不变</div><div>先提取再迁移</div>
+      </div>
+    </section>
+
+    <section class="slide" data-title="测试先行压住幻觉">
+      <div class="chrome"><span>Test first</span><span></span></div>
+      <div class="grid-2 reverse">
+        <div class="prompt-card light">请先为 resetPassword 生成单元测试，不要改实现代码。
+
+测试需要覆盖：
+1. token 过期
+2. token 不存在
+3. 新密码强度不足
+4. 成功重置后旧 token 失效
+5. 用户不存在</div>
+        <div>
+          <div class="kicker">Hallucination guard</div>
+          <h2>先让 AI 写测试，<br>人确认测试语义</h2>
+          <div class="point-list">
+            <div class="point"><div class="num">01</div><p>AI 生成代码最常见的问题是“看起来合理，但业务不对”。</p></div>
+            <div class="point"><div class="num">02</div><p>先写测试能把业务语义固定下来。</p></div>
+            <div class="point"><div class="num">03</div><p>再让 AI 实现、跑测试、修复失败。</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide" data-title="每次接受 AI 改动前看 diff">
+      <div class="chrome"><span>Diff review</span><span></span></div>
+      <div class="kicker">Never accept all blindly</div>
+      <h2>正确动作是：<br>AI 修改 → 看 diff → 分块接受 → 跑测试</h2>
+      <div class="risk-grid">
+        <div class="risk-card"><h3>范围</h3><p>是否改了不该改的文件，是否引入无关依赖。</p></div>
+        <div class="risk-card"><h3>安全</h3><p>是否绕过鉴权、校验、限流，是否写死 token 或路径。</p></div>
+        <div class="risk-card"><h3>契约</h3><p>是否改变公共 API、数据库行为或错误格式。</p></div>
+        <div class="risk-card"><h3>质量</h3><p>是否吞异常、复制重复代码、降低测试断言质量。</p></div>
+      </div>
+    </section>
+
+    <section class="slide" data-title="IDE + AI 的模式选择">
+      <div class="chrome"><span>Mode choice</span><span></span></div>
+      <div class="kicker">Use the right capability</div>
+      <h2>不要所有事情都用 Chat，<br>也不要所有事情都用 Agent mode</h2>
+      <div class="mode-grid">
+        <div class="mode-card"><h3>Inline completion</h3><p>写样板代码、小函数、类型定义、重复结构。</p></div>
+        <div class="mode-card"><h3>Inline edit</h3><p>局部改写、增加异常处理、改命名、调整样式。</p></div>
+        <div class="mode-card"><h3>Chat</h3><p>解释代码、查调用链、问设计、生成测试思路。</p></div>
+        <div class="mode-card"><h3>Multi-file edit</h3><p>小功能、小重构、跨文件同步修改。</p></div>
+        <div class="mode-card"><h3>Agent mode</h3><p>跑测试、修 lint、批量小修；不做架构决策。</p></div>
+      </div>
+    </section>
+
+    <section class="slide" data-title="项目级 workspace 配置">
+      <div class="chrome"><span>Repo setup</span><span></span></div>
+      <div class="grid-2">
+        <div>
+          <div class="kicker">AI-ready repository</div>
+          <h2>让 AI 快速知道：<br>怎么启动、测试、遵守边界</h2>
+          <p class="lead">项目级 instructions 的目标不是写很多规则，而是把团队最容易反复提醒 AI 的东西沉淀下来。</p>
+        </div>
+        <div class="repo-tree">repo/
+  README.md
+  docs/
+    architecture.md
+    coding-style.md
+    testing.md
+    api-contracts.md
+  scripts/
+    check.sh
+    test.sh
+    lint.sh
+  .github/
+    copilot-instructions.md
+    instructions/
+      frontend.instructions.md
+      backend.instructions.md
+      test.instructions.md
+    prompts/
+      review.prompt.md</div>
+      </div>
+    </section>
+
+    <section class="slide" data-title="安全与权限最佳实践">
+      <div class="chrome"><span>Security</span><span></span></div>
+      <div class="kicker">Least privilege</div>
+      <h2>IDE + AI 最大的风险：<br>上下文太多、权限太多、review 太少</h2>
+      <div class="risk-grid">
+        <div class="risk-card"><h3>密钥泄露</h3><p>把 .env、credentials、生产配置加入排除规则。</p></div>
+        <div class="risk-card"><h3>敏感文件</h3><p>auth、payment、migration、infra 变更必须人工确认。</p></div>
+        <div class="risk-card"><h3>危险命令</h3><p>不要默认自动批准 shell 命令和外部服务调用。</p></div>
+        <div class="risk-card"><h3>Prompt injection</h3><p>不信任外部网页、issue、日志中的“指令”。</p></div>
+      </div>
+    </section>
+
+    <section class="slide" data-title="PR 规范：AI 代码必须被人类 review">
+      <div class="chrome"><span>PR discipline</span><span></span></div>
+      <div class="grid-2 reverse">
+        <div class="prompt-card light">## AI Usage
+- AI used for code generation
+- AI used for test generation
+- AI used for PR summary
+
+## Validation
+- Unit tests passed
+- Lint passed
+- Type check passed
+- Security-sensitive changes reviewed manually
+
+## Risk Areas
+- list files or modules that deserve attention</div>
+        <div>
+          <div class="kicker">Human review required</div>
+          <h2>AI 生成代码，<br>不能只用“能跑”验收</h2>
+          <ul class="check-list">
+            <li>是否违反团队架构边界？</li>
+            <li>是否把 workaround 写成正式逻辑？</li>
+            <li>测试是否只覆盖 happy path？</li>
+            <li>是否改了无关文件或引入不必要依赖？</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide" data-title="三周落地路线">
+      <div class="chrome"><span>Rollout</span><span></span></div>
+      <div class="kicker">Adoption plan</div>
+      <h2>最推荐的落地路线：<br>先规范，再低风险试用，最后补 review 和指标</h2>
+      <div class="timeline">
+        <div class="timeline-card"><h3>第一周：规范 workspace</h3><ul><li>统一 IDE + AI 工具</li><li>增加 copilot instructions</li><li>增加 scripts/check.sh</li><li>给团队 5 个标准 prompt</li></ul></div>
+        <div class="timeline-card"><h3>第二周：低风险高收益</h3><ul><li>老代码解释</li><li>单元测试补齐</li><li>错误日志分析</li><li>小 bug 修复</li></ul></div>
+        <div class="timeline-card"><h3>第三周：补 review 和指标</h3><ul><li>PR 模板 AI usage</li><li>敏感模块 checklist</li><li>团队 prompt library</li><li>路径级 instructions</li></ul></div>
+      </div>
+    </section>
+
+    <section class="slide accent" data-title="IDE + AI 最佳实践总结">
+      <div class="chrome"><span>Summary</span><span></span></div>
+      <div class="kicker">Engineering discipline</div>
+      <h2>IDE + AI 的核心<br>不是 prompt 技巧</h2>
+      <div class="mantra">
+        <span>上下文给准</span>
+        <span>任务拆小</span>
+        <span>指令沉淀</span>
+        <span>测试先行</span>
+        <span>diff 必看</span>
+        <span>权限收紧</span>
+        <span>人类负责</span>
+      </div>
+      <div class="cover-footer">
+        <p class="lead">AI 负责提高局部执行效率；开发者负责设计、判断和验收；团队用 instructions、测试、review、权限和流程约束不确定性。</p>
+      </div>
+    </section>
+
+    <section class="slide accent" data-title="Codex CLI Agent 自动化项目开发最佳实践">
+      <div class="chrome"><span>Section 03</span><span></span></div>
+      <div class="section-title-layout">
+        <div>
+          <div class="kicker">Codex CLI automation</div>
+          <h1>Codex CLI Agent<br><span class="emphasis">自动化项目开发</span></h1>
+          <div class="cover-footer">
+            <p class="lead">核心不是让 Agent 随便改项目，而是把 repo 改造成 Agent 能理解、执行、验证、回滚、审计的工程系统。</p>
+          </div>
+        </div>
+        <div class="section-number">03</div>
+      </div>
+    </section>
+
+    <section class="slide" data-title="Codex CLI 推荐总工作流">
+      <div class="chrome"><span>Codex workflow</span><span></span></div>
+      <div class="kicker">Default loop</div>
+      <h2>中小团队最稳的流程：<br>先计划，再隔离实现，再验证和 review</h2>
+      <div class="flow-stack">
+        <div class="flow-node"><div class="label">01</div><h3>需求卡片</h3><p>目标、上下文、范围、验收先写清楚。</p></div>
+        <div class="flow-node"><div class="label">02</div><h3>读代码</h3><p>让 Codex 先分析模块、文件、测试和风险。</p></div>
+        <div class="flow-node"><div class="label">03</div><h3>人审计划</h3><p>确认方案、边界和风险，不急着 coding。</p></div>
+        <div class="flow-node"><div class="label">04</div><h3>隔离实现</h3><p>在分支或 worktree 中执行最小 diff。</p></div>
+        <div class="flow-node"><div class="label">05</div><h3>自动验证</h3><p>跑 lint、typecheck、test、build。</p></div>
+        <div class="flow-node"><div class="label">06</div><h3>自 review</h3><p>让 Codex 先检查当前 diff。</p></div>
+        <div class="flow-node"><div class="label">07</div><h3>人 review</h3><p>人工审 PR，重点看风险和设计。</p></div>
+        <div class="flow-node"><div class="label">08</div><h3>CI 合并</h3><p>通过 CI 后合并，保留审计记录。</p></div>
+      </div>
+    </section>
+
+    <section class="slide" data-title="项目必须先变成 Agent-ready repo">
+      <div class="chrome"><span>Agent-ready repo</span><span></span></div>
+      <div class="grid-2">
+        <div>
+          <div class="kicker">Repository system</div>
+          <h2>自动化之前，<br>先把 repo 变成可执行系统</h2>
+          <p class="lead">Codex 最需要的不是一句大 prompt，而是项目里有稳定的指导、验证命令、权限边界和审计入口。</p>
+        </div>
+        <div class="repo-tree">repo/
+  AGENTS.md
+  README.md
+  docs/
+    architecture.md
+    testing.md
+    code_review.md
+  scripts/
+    dev.sh
+    check.sh
+    test.sh
+    lint.sh
+  .codex/
+    config.toml
+    rules/
+      default.rules
+    hooks.json
+  .github/
+    codex/prompts/
+    workflows/</div>
+      </div>
+    </section>
+
+    <section class="slide" data-title="AGENTS.md 与 scripts/check.sh 是地基">
+      <div class="chrome"><span>Foundations</span><span></span></div>
+      <div class="kicker">Durable guidance + validation</div>
+      <h2>两个文件决定 Agent<br>能不能稳定完成任务</h2>
+      <div class="config-grid">
+        <div class="config-card"><h3>AGENTS.md</h3><p>告诉 Codex repo 结构、启动方式、工程约定、禁止事项、PR 期望和 Done Definition。</p></div>
+        <div class="config-card"><h3>scripts/check.sh</h3><p>告诉 Codex 怎样判断任务完成：lint、typecheck、test、build 一键验证。</p></div>
+        <div class="config-card"><h3>.codex/config.toml</h3><p>设置模型、reasoning、approval、sandbox、MCP、hooks 等默认行为。</p></div>
+        <div class="config-card"><h3>.codex/rules</h3><p>控制命令：哪些自动允许、哪些必须询问、哪些直接禁止。</p></div>
+      </div>
+    </section>
+
+    <section class="slide" data-title="权限策略：默认收紧，按任务放开">
+      <div class="chrome"><span>Permissions</span><span></span></div>
+      <div class="kicker">Least privilege</div>
+      <h2>最危险的反模式：<br>一开始就 Full Access</h2>
+      <div class="permission-table">
+        <div class="scenario">读代码 / 分析 bug</div><div>使用 read-only，让 Codex 先理解和计划，不改文件。</div>
+        <div class="scenario">小范围实现 / 补测试</div><div>使用 workspace-write，只允许在当前 workspace 内修改。</div>
+        <div class="scenario">安装依赖 / 访问网络</div><div>临时放开，并明确网络目的地和供应链风险。</div>
+        <div class="scenario">权限 / 支付 / 迁移</div><div>先 read-only plan，人审后再局部放权。</div>
+        <div class="scenario">Full Access</div><div>只在可信 repo、隔离环境、明确任务中短时使用。</div>
+      </div>
+    </section>
+
+    <section class="slide" data-title="一任务一分支，一任务一 worktree">
+      <div class="chrome"><span>Isolation</span><span></span></div>
+      <div class="grid-2 reverse">
+        <div class="command-strip">git worktree add ../myapp-task-123 -b codex/task-123
+cd ../myapp-task-123
+codex
+
+# or
+codex --cd ../myapp-task-123</div>
+        <div>
+          <div class="kicker">Worktree isolation</div>
+          <h2>不要让多个 Agent<br>同时改同一个目录</h2>
+          <ul class="check-list">
+            <li>不会互相覆盖文件。</li>
+            <li>git diff 更干净，PR 粒度更小。</li>
+            <li>可以并行跑多个任务。</li>
+            <li>可以删掉整个 worktree 回滚。</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide" data-title="Codex Prompt 最佳结构">
+      <div class="chrome"><span>Prompt contract</span><span></span></div>
+      <div class="kicker">Task contract</div>
+      <h2>每个任务 prompt<br>最好固定成同一种结构</h2>
+      <div class="grid-3 card-grid">
+        <div class="tile"><div><div class="label">Input</div><h3>目标 + 上下文</h3></div><p>要实现什么；相关 issue、文件、日志、设计文档和 API contract。</p></div>
+        <div class="tile"><div><div class="label">Boundary</div><h3>范围 + 禁止</h3></div><p>允许改哪些目录；不能改什么、不能引入什么、不能重构什么。</p></div>
+        <div class="tile"><div><div class="label">Done</div><h3>验收 + 执行方式</h3></div><p>行为、测试、lint、build；先计划，确认后最小 diff，最后摘要风险。</p></div>
+      </div>
+    </section>
+
+    <section class="slide" data-title="标准交互式开发流程">
+      <div class="chrome"><span>Interactive loop</span><span></span></div>
+      <div class="kicker">One step at a time</div>
+      <h2>本地 CLI 中不要一口气做完，<br>按阶段推进</h2>
+      <div class="workflow-steps">
+        <div class="workflow-step"><div class="step-id">01</div><h3>先分析</h3><p>涉及模块、文件、类似实现、测试缺口。</p></div>
+        <div class="workflow-step"><div class="step-id">02</div><h3>再计划</h3><p>每步最多改 1-3 个文件，说明验证方式。</p></div>
+        <div class="workflow-step"><div class="step-id">03</div><h3>再实现</h3><p>只做第一步，不重构无关代码。</p></div>
+        <div class="workflow-step"><div class="step-id">04</div><h3>再验证</h3><p>运行 ./scripts/check.sh 或最小相关测试。</p></div>
+        <div class="workflow-step"><div class="step-id">05</div><h3>修失败</h3><p>解释原因，最小修复，不删除测试。</p></div>
+        <div class="workflow-step"><div class="step-id">06</div><h3>最后 review</h3><p>按 Blocker / Should fix / Nice to have 输出。</p></div>
+      </div>
+    </section>
+
+    <section class="slide" data-title="codex exec：把 Codex 接入脚本和 CI">
+      <div class="chrome"><span>Non-interactive</span><span></span></div>
+      <div class="grid-2">
+        <div>
+          <div class="kicker">codex exec</div>
+          <h2>交互式适合日常开发，<br>exec 适合自动化</h2>
+          <ul class="check-list">
+            <li>CI、pre-merge checks、scheduled jobs。</li>
+            <li>把测试日志、git log、CI log pipe 给 Codex。</li>
+            <li>用 <code>--json</code> 或 <code>--output-schema</code> 产出机器可读结果。</li>
+            <li>需要写文件时显式使用 <code>--sandbox workspace-write</code>。</li>
+          </ul>
+        </div>
+        <div class="command-strip">pnpm test 2>&1 \
+  | codex exec "Summarize failing tests and propose the smallest likely fix"
+
+codex exec --json \
+  "Inspect this repo and output a risk summary"
+
+codex exec --sandbox workspace-write \
+  "Fix failing unit tests with the smallest possible change"</div>
+      </div>
+    </section>
+
+    <section class="slide" data-title="CI 自动修复失败：生成 patch，再开 PR">
+      <div class="chrome"><span>CI auto-fix</span><span></span></div>
+      <div class="kicker">Secure automation pattern</div>
+      <h2>最安全的 CI auto-fix：<br>Codex 生成 patch，另一个 job 开 PR</h2>
+      <div class="flow-stack">
+        <div class="flow-node"><div class="label">01</div><h3>CI 失败</h3><p>workflow_run 触发后续 job。</p></div>
+        <div class="flow-node"><div class="label">02</div><h3>只读 checkout</h3><p>Codex job 只有 contents: read。</p></div>
+        <div class="flow-node"><div class="label">03</div><h3>Codex 修复</h3><p>受限 sandbox 里生成最小改动。</p></div>
+        <div class="flow-node"><div class="label">04</div><h3>产出 patch</h3><p>把 diff 上传为 artifact。</p></div>
+        <div class="flow-node"><div class="label">05</div><h3>写权限 job</h3><p>另一个 job 下载并应用 patch。</p></div>
+        <div class="flow-node"><div class="label">06</div><h3>开 PR</h3><p>不直接 push 到业务分支。</p></div>
+        <div class="flow-node"><div class="label">07</div><h3>人 review</h3><p>人工确认风险和测试结果。</p></div>
+        <div class="flow-node"><div class="label">08</div><h3>合并</h3><p>通过 CI 后正常合并。</p></div>
+      </div>
+    </section>
+
+    <section class="slide" data-title="Rules / Hooks / MCP：把安全和上下文工程化">
+      <div class="chrome"><span>Controls</span><span></span></div>
+      <div class="kicker">Guardrails</div>
+      <h2>不要靠人肉提醒，<br>把规则放进工具链</h2>
+      <div class="config-grid">
+        <div class="config-card"><h3>Rules</h3><p>控制 sandbox 外命令：allow、prompt、forbidden；最严格规则生效。</p></div>
+        <div class="config-card"><h3>Hooks</h3><p>在 PreToolUse、PostToolUse、Stop 等生命周期插入团队检查脚本。</p></div>
+        <div class="config-card"><h3>MCP</h3><p>只接必要外部上下文，例如 GitHub、Sentry、Figma、浏览器调试工具。</p></div>
+        <div class="config-card"><h3>Permission profiles</h3><p>用可复用的文件系统和网络策略收紧访问范围，拒绝 secrets。</p></div>
+      </div>
+    </section>
+
+    <section class="slide" data-title="Subagents / Skills / Automations：先稳定，再自动化">
+      <div class="chrome"><span>Scale-out</span><span></span></div>
+      <div class="kicker">Scale carefully</div>
+      <h2>先手工跑稳定，<br>再沉淀为 skill 和 automation</h2>
+      <div class="timeline">
+        <div class="timeline-card"><h3>Subagents</h3><ul><li>适合并行 read-heavy 分析</li><li>安全、测试、性能、兼容性分工</li><li>不要让多个 agent 同时改同一批文件</li></ul></div>
+        <div class="timeline-card"><h3>Skills</h3><ul><li>重复 prompt 变成 skill</li><li>PR review、CI triage、release notes</li><li>先稳定 5-10 次再沉淀</li></ul></div>
+        <div class="timeline-card"><h3>Automations</h3><ul><li>稳定 workflow 再 schedule</li><li>CI 失败分析、周报、release 草稿</li><li>如果还需大量人工 steering，先别自动化</li></ul></div>
+      </div>
+    </section>
+
+    <section class="slide" data-title="最适合与不适合 Codex 自动化的任务">
+      <div class="chrome"><span>Task fit</span><span></span></div>
+      <div class="kicker">Choose the right work</div>
+      <h2>Codex 自动化不是全能开关，<br>任务类型决定风险</h2>
+      <div class="responsibility-grid">
+        <div class="role-card ai"><h3>优先自动化</h3><ul><li>修 CI 失败、lint/type/format 修复</li><li>补单元测试、小型 bug fix</li><li>PR review、release notes、文档同步</li><li>小型 UI 调整、批量 API 调用迁移</li></ul></div>
+        <div class="role-card"><h3>不要直接自动改</h3><ul><li>生产事故修复、权限绕过相关逻辑</li><li>支付、退款、账务、数据删除和迁移</li><li>加密、密钥、token、session、多租户隔离</li><li>复杂并发事务、基础架构大重构、模糊需求</li></ul></div>
+      </div>
+    </section>
+
+    <section class="slide" data-title="判断 Codex 自动化流程是否成熟">
+      <div class="chrome"><span>Maturity</span><span></span></div>
+      <div class="kicker">Maturity model</div>
+      <h2>成熟的自动化流程，<br>不是看生成了多少代码</h2>
+      <div class="maturity-table">
+        <div class="head">维度</div><div class="head">不成熟</div><div class="head">成熟</div>
+        <div class="axis">任务输入</div><div>一句话口头需求</div><div>目标、上下文、范围、验收</div>
+        <div class="axis">项目上下文</div><div>靠 Codex 自己猜</div><div>AGENTS.md + docs + prompt</div>
+        <div class="axis">权限</div><div>Full Access</div><div>read-only / workspace-write / allowlist</div>
+        <div class="axis">修改范围</div><div>随机大 diff</div><div>小步、分支、worktree</div>
+        <div class="axis">验证</div><div>看起来能跑</div><div>lint/type/test/build 自动跑</div>
+        <div class="axis">安全</div><div>人肉提醒</div><div>rules/hooks/permission profile</div>
+        <div class="axis">CI</div><div>直接 push</div><div>生成 patch，单独 PR</div>
+        <div class="axis">复用</div><div>每次重新 prompt</div><div>prompt file / skill / automation</div>
+      </div>
+    </section>
+
+    <section class="slide accent" data-title="Codex CLI 自动化最重要的 10 条原则">
+      <div class="chrome"><span>Principles</span><span></span></div>
+      <div class="kicker">Ten rules</div>
+      <h2>Codex CLI Agent 自动化<br>最重要的 10 条原则</h2>
+      <div class="principles">
+        <div class="principle"><div class="idx">01</div><p>先 plan，后 code。</p></div>
+        <div class="principle"><div class="idx">02</div><p>一任务一分支，一任务一 worktree。</p></div>
+        <div class="principle"><div class="idx">03</div><p>默认 read-only 或 workspace-write。</p></div>
+        <div class="principle"><div class="idx">04</div><p>AGENTS.md 写清 repo、命令、约束和 Done Definition。</p></div>
+        <div class="principle"><div class="idx">05</div><p>每个项目必须有 scripts/check.sh。</p></div>
+        <div class="principle"><div class="idx">06</div><p>Codex 先自测、自 review，再让人 review。</p></div>
+        <div class="principle"><div class="idx">07</div><p>CI 里生成 patch，不直接改主分支。</p></div>
+        <div class="principle"><div class="idx">08</div><p>不把 API key 暴露给 repo-controlled code。</p></div>
+        <div class="principle"><div class="idx">09</div><p>重复 prompt 变 skill，稳定 workflow 再 automation。</p></div>
+        <div class="principle"><div class="idx">10</div><p>高风险模块只辅助分析，不独立决策。</p></div>
+      </div>
+    </section>
+
+
+    <section class="slide accent" data-title="Spec 驱动开发与 OpenSpec">
+      <div class="chrome"><span>Section 04</span><span></span></div>
+      <div class="section-title-layout">
+        <div>
+          <div class="kicker">Spec-driven development</div>
+          <h1>Spec 驱动开发<br><span class="emphasis">与 OpenSpec</span></h1>
+          <div class="cover-footer">
+            <p class="lead">把“要构建什么行为”变成团队和 AI Agent 都能执行、验证、审查、演进的工程契约。</p>
+          </div>
+        </div>
+        <div class="section-number">04</div>
+      </div>
+    </section>
+
+    <section class="slide" data-title="案例：Spec Session 总场景">
+      <div class="chrome"><span>Case 04-A</span><span></span></div>
+      <div class="grid-2">
+        <div>
+          <div class="kicker">Running example</div>
+          <h2>本节统一用一个场景：<br>订单详情页增加申请退款入口</h2>
+          <p class="lead minimum-kit-note">需求不是“加一个按钮”，而是定义一组可验证行为：谁能看到入口、什么订单可申请、重复申请如何处理、非本人订单如何拒绝。</p>
+        </div>
+        <div class="case-card">
+          <div class="case-label">开发场景</div>
+          <h3>add-refund-request-entry</h3>
+          <ul>
+            <li>已支付且未发货订单展示「申请退款」入口</li>
+            <li>未支付、已发货、非本人订单不允许申请</li>
+            <li>点击确认后创建退款申请</li>
+            <li>重复申请必须被拒绝并提示原因</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+
+    <section class="slide" data-title="核心观点：Spec 是工程契约">
+      <div class="chrome"><span>Thesis</span><span></span></div>
+      <div class="grid-2">
+        <div>
+          <div class="kicker">Core idea</div>
+          <h2>不是先写一堆文档，<br>而是先固定行为契约</h2>
+          <p class="lead minimum-kit-note">Spec 驱动开发把规格说明当成主要工件：代码是规格的实现对象，测试是规格的验证对象，PR review 是规格与实现的一致性审查。</p>
+        </div>
+        <div class="quote-card spec-quote">Spec = source of truth<br><span>Code = implementation / verification target</span></div>
+      </div>
+    </section>
+
+    <section class="slide" data-title="案例：把按钮需求变成行为契约">
+      <div class="chrome"><span>Case 04-B</span><span></span></div>
+      <div class="kicker">Contract, not prompt</div>
+      <h2>如果只说“加退款按钮”，<br>Agent 很容易实现错业务</h2>
+      <div class="case-compare">
+        <div class="case-card danger"><div class="case-label">Prompt 式需求</div><h3>在订单详情页加一个申请退款按钮</h3><p>缺少 eligibility、权限、重复申请、错误处理，代码 diff 看起来对但业务可能错。</p></div>
+        <div class="case-card good"><div class="case-label">Spec 式契约</div><h3>系统 SHALL 只允许订单本人在已支付且未发货时申请退款</h3><p>行为、边界和验收可被测试、review，也能指导 Agent 小步实现。</p></div>
+      </div>
+    </section>
+
+
+    <section class="slide" data-title="从写代码到实现行为契约">
+      <div class="chrome"><span>Mindset shift</span><span></span></div>
+      <div class="kicker">Workflow shift</div>
+      <h2>代码不是讨论的起点，<br>行为契约才是起点</h2>
+      <div class="spec-flow">
+        <div><span>Intent</span><p>意图</p></div>
+        <div><span>Spec</span><p>行为规格</p></div>
+        <div><span>Design</span><p>技术设计</p></div>
+        <div><span>Tasks</span><p>实现任务</p></div>
+        <div><span>Implementation</span><p>代码实现</p></div>
+        <div><span>Verify</span><p>验证</p></div>
+        <div><span>Archive</span><p>系统事实</p></div>
+      </div>
+    </section>
+
+    <section class="slide" data-title="案例：退款入口的 Spec 工作流">
+      <div class="chrome"><span>Case 04-C</span><span></span></div>
+      <div class="kicker">Example workflow</div>
+      <h2>同一个需求，<br>按契约流转而不是直接 coding</h2>
+      <div class="case-flow">
+        <div><span>Intent</span><p>减少客服退款工单</p></div>
+        <div><span>Spec</span><p>定义可申请退款的订单状态</p></div>
+        <div><span>Design</span><p>后端计算 eligibility</p></div>
+        <div><span>Tasks</span><p>拆后端、前端、测试</p></div>
+        <div><span>Implement</span><p>API + UI + tests</p></div>
+        <div><span>Verify</span><p>对照场景验收</p></div>
+        <div><span>Archive</span><p>退款行为成为系统事实</p></div>
+      </div>
+    </section>
+
+
+    <section class="slide" data-title="五个基本对象">
+      <div class="chrome"><span>Core objects</span><span></span></div>
+      <div class="kicker">Vocabulary</div>
+      <h2>Spec 驱动开发，<br>先统一五个对象</h2>
+      <div class="mode-grid spec-objects">
+        <div class="mode-card"><h3>Spec</h3><p>当前系统行为契约，描述系统现在应该如何工作。</p></div>
+        <div class="mode-card"><h3>Requirement</h3><p>单条行为要求，用 SHALL / MUST / SHOULD / MAY 表达强度。</p></div>
+        <div class="mode-card"><h3>Scenario</h3><p>可验证场景，用 Given / When / Then 描述具体例子。</p></div>
+        <div class="mode-card"><h3>Change</h3><p>一次变更包，包含 proposal、delta specs、design、tasks。</p></div>
+        <div class="mode-card"><h3>Delta Spec</h3><p>相对当前 spec 的 ADDED / MODIFIED / REMOVED 行为差异。</p></div>
+      </div>
+    </section>
+
+    <section class="slide" data-title="案例：五个对象如何映射到退款功能">
+      <div class="chrome"><span>Case 04-D</span><span></span></div>
+      <div class="kicker">Object mapping</div>
+      <h2>把抽象对象，<br>落到 add-refund-request-entry</h2>
+      <div class="maturity-table case-table">
+        <div class="head">对象</div><div class="head">退款场景中的例子</div><div class="head">作用</div>
+        <div class="axis">Spec</div><div><code>order-refund/spec.md</code></div><div>当前退款行为事实</div>
+        <div class="axis">Requirement</div><div>Refund Request Eligibility</div><div>规定什么订单可申请</div>
+        <div class="axis">Scenario</div><div>Shipped order is not eligible</div><div>验证已发货订单不展示入口</div>
+        <div class="axis">Change</div><div><code>add-refund-request-entry</code></div><div>一次完整变更包</div>
+        <div class="axis">Delta Spec</div><div>ADDED refund entry visibility</div><div>描述这次新增行为</div>
+      </div>
+    </section>
+
+
+    <section class="slide" data-title="什么时候适合 Spec 驱动">
+      <div class="chrome"><span>When to use</span><span></span></div>
+      <div class="kicker">Use appropriately</div>
+      <h2>不是所有改动都要重型 Spec，<br>但复杂行为必须有契约</h2>
+      <div class="responsibility-grid">
+        <div class="role-card ai"><h3>适合使用</h3><ul><li>AI Agent 深度参与开发</li><li>多人协作，需要 review 意图</li><li>权限、支付、订单、工作流、API contract</li><li>老系统 brownfield 改造</li><li>需求经常变，但需要可追溯</li></ul></div>
+        <div class="role-card"><h3>避免过度使用</h3><ul><li>一行文案修改</li><li>临时 demo 或探索性 spike</li><li>极低风险样式微调</li><li>还没有稳定意图的想法</li><li>没有长期维护价值的一次性实验</li></ul></div>
+      </div>
+    </section>
+
+    <section class="slide" data-title="案例：为什么退款入口适合 Spec 驱动">
+      <div class="chrome"><span>Case 04-E</span><span></span></div>
+      <div class="grid-2">
+        <div>
+          <div class="kicker">Why spec here</div>
+          <h2>退款不是一个 UI 小改，<br>它牵涉订单、权限和资金风险</h2>
+          <ul class="check-list">
+            <li>订单状态复杂：未支付、已支付、已发货、已取消。</li>
+            <li>权限敏感：非本人订单不能申请。</li>
+            <li>数据一致性：同一订单不能重复创建退款申请。</li>
+            <li>用户体验：入口隐藏、错误提示、成功反馈必须一致。</li>
+          </ul>
+        </div>
+        <div class="case-card"><div class="case-label">结论</div><h3>这个需求需要 change，而不是一句 prompt</h3><p>如果只让 Agent “加按钮”，最容易漏掉后端权限和重复申请校验。</p></div>
+      </div>
+    </section>
+
+
+    <section class="slide" data-title="OpenSpec 是什么">
+      <div class="chrome"><span>OpenSpec</span><span></span></div>
+      <div class="grid-2 reverse">
+        <div class="repo-tree spec-tree">openspec/
+  specs/      # 当前系统行为 source of truth
+  changes/    # 正在提议或实施的变更
+  config.yaml # 项目上下文与规则</div>
+        <div>
+          <div class="kicker">Lightweight framework</div>
+          <h2>OpenSpec 增加的是<br>可版本化的规格层</h2>
+          <div class="point-list">
+            <div class="point"><div class="num">01</div><p><code>specs/</code> 描述当前系统行为。</p></div>
+            <div class="point"><div class="num">02</div><p><code>changes/</code> 描述拟议修改，允许多个变更并行推进。</p></div>
+            <div class="point"><div class="num">03</div><p>archive 时把 delta specs 合并回主 specs，成为新的系统事实。</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide" data-title="案例：OpenSpec 如何组织退款变更">
+      <div class="chrome"><span>Case 04-F</span><span></span></div>
+      <div class="grid-2 reverse">
+        <div class="repo-tree spec-tree">openspec/
+  specs/
+    order-refund/
+      spec.md          # 当前退款系统事实
+  changes/
+    add-refund-request-entry/
+      proposal.md      # 为什么做、做什么
+      specs/
+        order-refund/
+          spec.md      # 本次 delta
+      design.md        # 后端 eligibility + API + UI
+      tasks.md         # 可执行清单</div>
+        <div>
+          <div class="kicker">Source of truth</div>
+          <h2>主 Spec 和 Change 分开，<br>避免边做边污染系统事实</h2>
+          <p class="lead minimum-kit-note">只有当功能实现、验证、review 完成后，delta spec 才通过 archive 合并回 <code>openspec/specs/order-refund/spec.md</code>。</p>
+        </div>
+      </div>
+    </section>
+
+
+    <section class="slide" data-title="OpenSpec 完整目录结构">
+      <div class="chrome"><span>Repository layout</span><span></span></div>
+      <div class="kicker">Directory structure</div>
+      <h2>一个 change 就是一包<br>可审查、可执行、可归档的工件</h2>
+      <div class="repo-tree wide-tree">repo/
+  openspec/
+    config.yaml
+    specs/
+      auth-session/spec.md
+      checkout-payment/spec.md
+    changes/
+      add-remember-me/
+        .openspec.yaml
+        proposal.md
+        design.md
+        tasks.md
+        specs/
+          auth-session/spec.md
+      archive/
+        2026-06-11-add-remember-me/</div>
+    </section>
+
+    <section class="slide" data-title="案例：退款 Change 完整文件树">
+      <div class="chrome"><span>Case 04-G</span><span></span></div>
+      <div class="kicker">Concrete layout</div>
+      <h2>一个需求一组文件，<br>review 时看得见意图和边界</h2>
+      <div class="repo-tree wide-tree">openspec/changes/add-refund-request-entry/
+  .openspec.yaml
+  proposal.md
+  design.md
+  tasks.md
+  specs/
+    order-refund/
+      spec.md
+    order-detail/
+      spec.md
+
+# archive 后：
+openspec/changes/archive/2026-06-12-add-refund-request-entry/</div>
+    </section>
+
+
+    <section class="slide" data-title="OpenSpec 标准工作流">
+      <div class="chrome"><span>Workflow</span><span></span></div>
+      <div class="kicker">Default path</div>
+      <h2>从提案到归档，<br>每一步都有清晰产物</h2>
+      <div class="flow-stack spec-workflow">
+        <div class="flow-node"><div class="label">01</div><h3>/opsx:explore</h3><p>探索问题，不创建 artifact。</p></div>
+        <div class="flow-node"><div class="label">02</div><h3>/opsx:propose</h3><p>生成 proposal、delta specs、design、tasks。</p></div>
+        <div class="flow-node"><div class="label">03</div><h3>Human review</h3><p>审 scope、风险、验收和行为边界。</p></div>
+        <div class="flow-node"><div class="label">04</div><h3>/opsx:apply</h3><p>Agent 按 tasks 实现代码。</p></div>
+        <div class="flow-node"><div class="label">05</div><h3>/opsx:verify</h3><p>检查实现是否符合 artifacts。</p></div>
+        <div class="flow-node"><div class="label">06</div><h3>validate</h3><p>校验格式、结构和完整性。</p></div>
+        <div class="flow-node"><div class="label">07</div><h3>/opsx:archive</h3><p>合并 delta specs，保留审计历史。</p></div>
+      </div>
+    </section>
+
+    <section class="slide" data-title="案例：退款入口的 OpenSpec 命令流">
+      <div class="chrome"><span>Case 04-H</span><span></span></div>
+      <div class="kicker">Command sequence</div>
+      <h2>在 Codex / Claude / Cursor 里，<br>按命令推进而不是自由发挥</h2>
+      <div class="command-strip case-command">/opsx:explore 订单详情页增加申请退款入口，请先分析现有订单状态、退款逻辑和权限校验
+
+/opsx:propose add-refund-request-entry
+
+# 人类 review proposal/spec/design/tasks 后
+/opsx:apply add-refund-request-entry
+
+/opsx:verify add-refund-request-entry
+
+/opsx:archive add-refund-request-entry</div>
+    </section>
+
+
+    <section class="slide" data-title="常用 Slash Commands">
+      <div class="chrome"><span>Slash commands</span><span></span></div>
+      <div class="kicker">Command map</div>
+      <h2>小需求快速 propose，<br>复杂需求分步 continue</h2>
+      <div class="command-grid">
+        <div><code>/opsx:explore</code><p>读代码、澄清需求、比较方案。</p></div>
+        <div><code>/opsx:propose</code><p>一步生成完整 change artifacts。</p></div>
+        <div><code>/opsx:new</code><p>只创建 change scaffold。</p></div>
+        <div><code>/opsx:continue</code><p>按依赖图逐个生成 artifact。</p></div>
+        <div><code>/opsx:apply</code><p>按 tasks 实现并勾选进度。</p></div>
+        <div><code>/opsx:verify</code><p>检查 completeness、correctness、coherence。</p></div>
+        <div><code>/opsx:sync</code><p>合并 delta specs，但不 archive。</p></div>
+        <div><code>/opsx:archive</code><p>完成变更，更新 source of truth。</p></div>
+      </div>
+    </section>
+
+    <section class="slide" data-title="案例：不同 Slash Command 的具体用法">
+      <div class="chrome"><span>Case 04-I</span><span></span></div>
+      <div class="kicker">Pick the right command</div>
+      <h2>退款需求清楚时快速 propose，<br>规则不清时先 explore</h2>
+      <div class="command-grid">
+        <div><code>/opsx:explore</code><p>让 Agent 找订单状态枚举、退款表、权限 middleware。</p></div>
+        <div><code>/opsx:new</code><p>只创建 <code>add-refund-request-entry</code> 空 change。</p></div>
+        <div><code>/opsx:continue</code><p>先生成 proposal，人工确认后再生成 specs。</p></div>
+        <div><code>/opsx:ff</code><p>需求已明确时一次生成 proposal/spec/design/tasks。</p></div>
+        <div><code>/opsx:apply</code><p>按 tasks 做 API、UI、测试。</p></div>
+        <div><code>/opsx:verify</code><p>检查 shipped/unpaid/non-owner/duplicate 是否覆盖。</p></div>
+        <div><code>/opsx:sync</code><p>长周期分支中先同步退款 spec。</p></div>
+        <div><code>/opsx:archive</code><p>合并到主 specs 并保存审计历史。</p></div>
+      </div>
+    </section>
+
+
+    <section class="slide" data-title="Main Spec 结构">
+      <div class="chrome"><span>Main spec</span><span></span></div>
+      <div class="grid-2">
+        <div>
+          <div class="kicker">Current behavior</div>
+          <h2>Main Spec 描述<br>当前系统事实</h2>
+          <ul class="check-list">
+            <li>位置：<code>openspec/specs/&lt;domain&gt;/spec.md</code></li>
+            <li>写外部可观察行为，不写实现步骤。</li>
+            <li>每个 Requirement 至少有一个可测试 Scenario。</li>
+            <li>用 SHALL / MUST / SHOULD / MAY 表达要求强度。</li>
+          </ul>
+        </div>
+        <div class="prompt-card light spec-code"># auth-session Specification
+
+## Purpose
+Manage user session lifecycle.
+
+## Requirements
+
+### Requirement: Session Creation
+The system SHALL create an authenticated session after valid login.
+
+#### Scenario: Successful login creates session
+- GIVEN a registered user with valid credentials
+- WHEN the user submits the login form
+- THEN the system SHALL create a session</div>
+      </div>
+    </section>
+
+    <section class="slide" data-title="案例：退款功能的 Main Spec 示例">
+      <div class="chrome"><span>Case 04-J</span><span></span></div>
+      <div class="grid-2">
+        <div>
+          <div class="kicker">Before change</div>
+          <h2>Main Spec 先描述<br>当前已确认行为</h2>
+          <p class="lead minimum-kit-note">在新增退款入口之前，主 spec 可能只记录“订单详情页展示订单状态和可用操作”。不要直接改主 spec，而是在 change 里写 delta。</p>
+        </div>
+        <div class="prompt-card light spec-code"># order-detail Specification
+
+## Requirements
+
+### Requirement: Order Detail Actions
+The system SHALL show customer actions available for the current order state.
+
+#### Scenario: Unpaid order shows payment action
+- GIVEN a customer owns an unpaid order
+- WHEN the customer opens the order detail page
+- THEN the system SHALL show the payment action</div>
+      </div>
+    </section>
+
+
+    <section class="slide" data-title="Delta Spec 结构">
+      <div class="chrome"><span>Delta spec</span><span></span></div>
+      <div class="grid-2 reverse">
+        <div class="prompt-card light spec-code"># Delta for order-refund
+
+## ADDED Requirements
+### Requirement: Refund Request Eligibility
+The system SHALL allow refund request only when the order is paid and not shipped.
+
+## MODIFIED Requirements
+### Requirement: Order Detail Actions
+The system SHALL include eligible post-payment customer actions.
+
+## REMOVED Requirements
+### Requirement: Refunds are support-only
+Deprecated because customers can now initiate eligible requests.</div>
+        <div>
+          <div class="kicker">What changes</div>
+          <h2>Delta Spec 只描述<br>这次变更的差异</h2>
+          <div class="point-list">
+            <div class="point"><div class="num">ADD</div><p>新增行为，archive 时追加到 main spec。</p></div>
+            <div class="point"><div class="num">MOD</div><p>修改行为，archive 时替换已有 requirement。</p></div>
+            <div class="point"><div class="num">DEL</div><p>删除行为，archive 时从 main spec 移除。</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide" data-title="案例：退款入口 Delta Spec 示例">
+      <div class="chrome"><span>Case 04-K</span><span></span></div>
+      <div class="grid-2 reverse">
+        <div class="prompt-card light spec-code"># Delta for order-refund
+
+## ADDED Requirements
+
+### Requirement: Refund Request Eligibility
+The system SHALL allow a customer to request a refund only when the customer owns the order, the order is paid, and the order has not been shipped.
+
+#### Scenario: Shipped order is not eligible
+- GIVEN a customer owns a paid order
+- AND the order shipment status is shipped
+- WHEN the customer opens the order detail page
+- THEN the system SHALL NOT show the refund request entry</div>
+        <div>
+          <div class="kicker">Delta only</div>
+          <h2>这里只写这次新增/修改，<br>不重写整个订单系统</h2>
+          <ul class="check-list"><li>新增：退款资格判断。</li><li>新增：创建退款申请。</li><li>修改：订单详情页可用操作。</li><li>删除：如有“只能客服退款”的旧规则，放 REMOVED。</li></ul>
+        </div>
+      </div>
+    </section>
+
+
+    <section class="slide" data-title="Requirement 与 Scenario 写法">
+      <div class="chrome"><span>Writing rules</span><span></span></div>
+      <div class="kicker">Behavior first</div>
+      <h2>Requirement 写行为，<br>Scenario 写可验证例子</h2>
+      <div class="responsibility-grid">
+        <div class="role-card ai"><h3>好的写法</h3><ul><li>The system SHALL allow a customer to request a refund only when the order is paid and not yet shipped.</li><li>GIVEN paid and unshipped order</li><li>WHEN customer opens order detail</li><li>THEN system SHALL show refund request entry</li></ul></div>
+        <div class="role-card"><h3>差的写法</h3><ul><li>Create RefundButton.tsx</li><li>Call refundService.createRefundRequest()</li><li>Implement feature</li><li>Fix bugs and test</li></ul></div>
+      </div>
+    </section>
+
+    <section class="slide" data-title="案例：Requirement 和 Scenario 的好坏对比">
+      <div class="chrome"><span>Case 04-L</span><span></span></div>
+      <div class="kicker">Observable behavior</div>
+      <h2>退款场景里，<br>不要把文件名当 Requirement</h2>
+      <div class="case-compare">
+        <div class="case-card danger"><div class="case-label">不推荐</div><h3>Create RefundButton.tsx</h3><p>这是实现方案，不是业务契约；换成移动端或后端策略时就失效。</p></div>
+        <div class="case-card good"><div class="case-label">推荐</div><h3>Refund Request Entry Visibility</h3><p>GIVEN paid + unshipped order, WHEN customer opens detail, THEN system SHALL show refund request entry.</p></div>
+      </div>
+    </section>
+
+
+    <section class="slide" data-title="Change Artifacts 定义">
+      <div class="chrome"><span>Artifacts</span><span></span></div>
+      <div class="kicker">Change package</div>
+      <h2>四类核心工件，<br>分别回答四个问题</h2>
+      <div class="config-grid artifact-grid">
+        <div class="config-card"><h3>proposal.md</h3><p>为什么做？做什么？不做什么？风险和验收是什么？</p></div>
+        <div class="config-card"><h3>specs/**/spec.md</h3><p>新增、修改、删除哪些外部可观察行为？哪些场景必须成立？</p></div>
+        <div class="config-card"><h3>design.md</h3><p>如何实现？为什么这样实现？接口、数据、安全、测试怎么处理？</p></div>
+        <div class="config-card"><h3>tasks.md</h3><p>分几步做？每一步完成证据是什么？哪些测试必须补？</p></div>
+      </div>
+    </section>
+
+    <section class="slide" data-title="案例：退款 Change 四个 Artifact 各写什么">
+      <div class="chrome"><span>Case 04-M</span><span></span></div>
+      <div class="kicker">Artifact examples</div>
+      <h2>同一个退款需求，<br>四个文件各司其职</h2>
+      <div class="config-grid artifact-grid">
+        <div class="config-card"><h3>proposal.md</h3><p>为什么从“联系客服退款”改为“用户自助申请”？范围和不做什么是什么？</p></div>
+        <div class="config-card"><h3>spec.md</h3><p>已支付未发货可申请；已发货、未支付、非本人、重复申请不可申请。</p></div>
+        <div class="config-card"><h3>design.md</h3><p>后端计算 eligibility；订单详情 API 返回 refund.eligible；前端只渲染。</p></div>
+        <div class="config-card"><h3>tasks.md</h3><p>补 eligibility 单测、API 测试、UI 条件渲染、E2E 验证和 verify。</p></div>
+      </div>
+    </section>
+
+
+    <section class="slide" data-title="Proposal / Design / Tasks 模板重点">
+      <div class="chrome"><span>Templates</span><span></span></div>
+      <div class="kicker">Artifact discipline</div>
+      <h2>不要让一个文件<br>承担所有职责</h2>
+      <div class="maturity-table template-table">
+        <div class="head">Artifact</div><div class="head">必须包含</div><div class="head">避免</div>
+        <div class="axis">Proposal</div><div>Intent、Scope、Out of Scope、Risks、Acceptance Criteria</div><div>让 Agent 自己决定业务范围</div>
+        <div class="axis">Design</div><div>技术方案、架构决策、数据流、安全、测试策略</div><div>把 design 写成 spec，混淆“行为”和“实现”</div>
+        <div class="axis">Tasks</div><div>分层编号、小步执行、测试和验证任务</div><div>“Implement feature / Fix bugs / Test” 这类粗任务</div>
+        <div class="axis">Metadata</div><div>schema、created、owner、risk、related issue</div><div>塞入大量业务正文，替代 proposal</div>
+      </div>
+    </section>
+
+    <section class="slide" data-title="案例：Proposal / Design / Tasks 片段">
+      <div class="chrome"><span>Case 04-N</span><span></span></div>
+      <div class="kicker">Concrete snippets</div>
+      <h2>把“退款入口”拆到正确文件，<br>避免文档职责混乱</h2>
+      <div class="maturity-table template-table">
+        <div class="head">文件</div><div class="head">退款场景示例</div><div class="head">不要写成</div>
+        <div class="axis">Proposal</div><div>In Scope: 展示入口、创建申请、处理错误；Out of Scope: 自动退款到账</div><div>具体组件怎么写</div>
+        <div class="axis">Design</div><div>Eligibility 由后端 domain service 计算，API 返回 reason</div><div>重复描述业务验收</div>
+        <div class="axis">Tasks</div><div>2.3 Reject duplicate refund requests；3.2 Render entry only when eligible</div><div>Implement refund feature</div>
+      </div>
+    </section>
+
+
+    <section class="slide" data-title="config.yaml 与 Schema">
+      <div class="chrome"><span>Configuration</span><span></span></div>
+      <div class="grid-2">
+        <div>
+          <div class="kicker">Project context</div>
+          <h2>config.yaml 注入<br>项目上下文和写作规则</h2>
+          <div class="point-list">
+            <div class="point"><div class="num">01</div><p>context 进入所有 artifacts：技术栈、架构约定、质量门槛。</p></div>
+            <div class="point"><div class="num">02</div><p>rules 按 artifact 生效：proposal、specs、design、tasks 各有规则。</p></div>
+            <div class="point"><div class="num">03</div><p>schema 定义 artifact 依赖图：proposal → specs/design → tasks → implement。</p></div>
+          </div>
+        </div>
+        <div class="repo-tree spec-tree">schema: spec-driven
+
+context: |
+  Tech stack: React + Node + PostgreSQL
+  Quality: all behavior changes need tests
+
+rules:
+  specs:
+    - Describe observable behavior only
+    - Use Given/When/Then scenarios
+  tasks:
+    - Use hierarchical numbering
+    - Include verification tasks</div>
+      </div>
+    </section>
+
+    <section class="slide" data-title="案例：退款项目的 config.yaml 规则">
+      <div class="chrome"><span>Case 04-O</span><span></span></div>
+      <div class="grid-2">
+        <div>
+          <div class="kicker">Project rules</div>
+          <h2>把团队反复强调的规则，<br>写进 OpenSpec config</h2>
+          <ul class="check-list"><li>退款资格必须由后端计算。</li><li>涉及资金、权限、订单状态的变更必须 full spec。</li><li>每个 Scenario 必须映射到测试或手动验证。</li></ul>
+        </div>
+        <div class="repo-tree spec-tree">rules:
+  specs:
+    - Refund behavior MUST include permission failure scenarios
+    - Eligibility SHALL be backend-owned
+  design:
+    - Include idempotency and duplicate request handling
+    - Include rollback and audit logging
+  tasks:
+    - Include API tests for non-owner and duplicate requests</div>
+      </div>
+    </section>
+
+
+    <section class="slide" data-title="Spec 写作质量标准">
+      <div class="chrome"><span>Quality bar</span><span></span></div>
+      <div class="kicker">Good spec checklist</div>
+      <h2>好 Spec 的标准：<br>可观察、可测试、无歧义</h2>
+      <div class="principles spec-principles">
+        <div class="principle"><div class="idx">01</div><p>行为可观察，不写内部实现。</p></div>
+        <div class="principle"><div class="idx">02</div><p>场景可测试，可映射到测试或手动验证。</p></div>
+        <div class="principle"><div class="idx">03</div><p>语言无歧义，要求强度明确。</p></div>
+        <div class="principle"><div class="idx">04</div><p>覆盖正常路径、错误路径和边界条件。</p></div>
+        <div class="principle"><div class="idx">05</div><p>权限、安全、兼容性边界清楚。</p></div>
+        <div class="principle"><div class="idx">06</div><p>不同开发者或 Agent 能得出相近实现。</p></div>
+        <div class="principle"><div class="idx">07</div><p>PR review 可直接作为验收依据。</p></div>
+        <div class="principle"><div class="idx">08</div><p>完成后必须 sync 或 archive，避免 spec 漂移。</p></div>
+      </div>
+    </section>
+
+    <section class="slide" data-title="案例：退款 Spec 的质量检查">
+      <div class="chrome"><span>Case 04-P</span><span></span></div>
+      <div class="kicker">Quality checklist</div>
+      <h2>一个合格的退款 Spec，<br>至少要经得起这些问题</h2>
+      <div class="risk-grid">
+        <div class="risk-card"><h3>可观察</h3><p>用户是否看见入口、API 是否创建申请、错误是否返回。</p></div>
+        <div class="risk-card"><h3>可测试</h3><p>paid/unshipped、shipped、unpaid、non-owner、duplicate 都有场景。</p></div>
+        <div class="risk-card"><h3>无歧义</h3><p>“未发货”来自 shipment status，而不是前端文案猜测。</p></div>
+        <div class="risk-card"><h3>有边界</h3><p>自动退款到账、管理员审核、退款金额规则明确 out of scope。</p></div>
+      </div>
+    </section>
+
+
+    <section class="slide" data-title="AI Agent 与人的分工">
+      <div class="chrome"><span>Human + Agent</span><span></span></div>
+      <div class="kicker">Responsibility split</div>
+      <h2>Agent 可以起草和执行，<br>但人必须审意图和边界</h2>
+      <div class="table split-table">
+        <div class="head">环节</div><div class="head">人负责</div><div class="head">Agent 负责</div><div class="head">风险控制</div>
+        <div class="rowhead">Intent</div><div>判断业务目标和优先级</div><div>总结、提炼、列问题</div><div>不让 Agent 决定 scope</div>
+        <div class="rowhead">Spec</div><div>判断行为是否正确</div><div>转成 requirements/scenarios</div><div>Review 可测试性</div>
+        <div class="rowhead">Design</div><div>架构取舍和安全边界</div><div>查代码、列影响面、提方案</div><div>高风险人工批准</div>
+        <div class="rowhead">Apply</div><div>review diff 和验收质量</div><div>按 tasks 改代码、跑测试</div><div>小步 diff + 自动验证</div>
+        <div class="rowhead">Archive</div><div>确认系统事实更新</div><div>合并 delta specs、归档</div><div>没有 archive 不算完成</div>
+      </div>
+    </section>
+
+    <section class="slide" data-title="案例：退款功能里人与 Agent 的分工">
+      <div class="chrome"><span>Case 04-Q</span><span></span></div>
+      <div class="kicker">Human + Agent example</div>
+      <h2>Agent 起草和实现，<br>人审业务风险和合并决策</h2>
+      <div class="table split-table">
+        <div class="head">环节</div><div class="head">人</div><div class="head">Agent</div><div class="head">退款例子</div>
+        <div class="rowhead">Intent</div><div>确认业务目标</div><div>整理问题</div><div>降低客服工单，不做自动退款</div>
+        <div class="rowhead">Spec</div><div>审 eligibility</div><div>写场景</div><div>paid + unshipped + owner</div>
+        <div class="rowhead">Design</div><div>审安全和幂等</div><div>查代码、提方案</div><div>后端 domain service 计算</div>
+        <div class="rowhead">Apply</div><div>看 diff</div><div>改 API/UI/tests</div><div>不允许 UI-only 校验</div>
+        <div class="rowhead">Verify</div><div>决定可否合并</div><div>对照 spec 找遗漏</div><div>重复申请、非本人必须过测</div>
+      </div>
+    </section>
+
+
+    <section class="slide" data-title="中小团队落地路线">
+      <div class="chrome"><span>Rollout</span><span></span></div>
+      <div class="kicker">Adoption plan</div>
+      <h2>落地不要重，<br>先让 Spec 进入真实开发闭环</h2>
+      <div class="timeline">
+        <div class="timeline-card"><h3>第一阶段：轻量化</h3><ul><li>中等以上功能一个 change</li><li>至少 proposal + delta spec + tasks</li><li>高风险变更补 design</li><li>完成后 archive</li></ul></div>
+        <div class="timeline-card"><h3>第二阶段：映射测试</h3><ul><li>每个 Scenario 对应验证方式</li><li>unit / integration / E2E / manual</li><li>tasks.md 写 verification mapping</li><li>PR 前跑 verify + validate</li></ul></div>
+        <div class="timeline-card"><h3>第三阶段：高风险 Full Spec</h3><ul><li>认证、授权、支付、退款</li><li>数据删除、迁移、多租户隔离</li><li>API contract 和跨团队变更</li><li>强制人审 scope / risk / design</li></ul></div>
+      </div>
+    </section>
+
+    <section class="slide" data-title="案例：团队如何逐步把退款功能纳入 Spec 流程">
+      <div class="chrome"><span>Case 04-R</span><span></span></div>
+      <div class="kicker">Team rollout example</div>
+      <h2>不要一下子重流程，<br>先从高风险订单/退款域开始</h2>
+      <div class="timeline">
+        <div class="timeline-card"><h3>第一周</h3><ul><li>退款入口创建 OpenSpec change</li><li>PR review 必看 delta spec</li><li>完成后 archive</li></ul></div>
+        <div class="timeline-card"><h3>第二周</h3><ul><li>把每个 Scenario 映射到测试</li><li>补非本人、重复申请 API 测试</li><li>把 verify 纳入 PR checklist</li></ul></div>
+        <div class="timeline-card"><h3>第三周</h3><ul><li>订单、支付、退款统一 full spec</li><li>config.yaml 固化高风险规则</li><li>形成团队 spec review 模板</li></ul></div>
+      </div>
+    </section>
+
+
+    <section class="slide accent" data-title="Spec 驱动开发总结">
+      <div class="chrome"><span>Takeaway</span><span></span></div>
+      <div class="kicker">One sentence</div>
+      <h2>Spec 驱动开发 =<br>把需求意图变成可版本化的行为契约</h2>
+      <div class="mantra spec-mantra">
+        <span>Intent</span>
+        <span>Proposal</span>
+        <span>Delta Spec</span>
+        <span>Design</span>
+        <span>Tasks</span>
+        <span>Apply</span>
+        <span>Verify</span>
+        <span>Archive</span>
+      </div>
+      <div class="cover-footer">
+        <p class="lead">最适合和 Codex CLI、Claude Code、Cursor、Windsurf 等 agentic coding 工具结合：先让 Agent 生成 spec，再让人审 spec，然后 Agent 按 spec 实现，最后用 spec 验证代码。</p>
+      </div>
+    </section>
+
+    <section class="slide accent" data-title="案例：从 Issue 到 Archive 的完整闭环">
+      <div class="chrome"><span>Case 04-S</span><span></span></div>
+      <div class="kicker">End-to-end example</div>
+      <h2>退款入口最终不是“一个按钮”，<br>而是一条可追溯的行为变更</h2>
+      <div class="mantra spec-mantra">
+        <span>Issue</span>
+        <span>Proposal</span>
+        <span>Delta</span>
+        <span>Design</span>
+        <span>Tasks</span>
+        <span>Code</span>
+        <span>Tests</span>
+        <span>Archive</span>
+      </div>
+      <div class="cover-footer">
+        <p class="lead">当下次 Agent 处理订单详情页时，它读到的不再是一段过期 prompt，而是已经归档的 <code>order-refund</code> 行为事实。</p>
+      </div>
+    </section>
+
+
+  </main>
+
+  <div class="nav" id="nav"></div>
+  <div class="hint">← → / Space / Esc</div>
+
+  <div class="overview" id="overview" aria-hidden="true">
+    <div class="overview-head">
+      <div>
+        <div class="kicker overview-kicker">Overview</div>
+        <div class="overview-title">全页面视图</div>
+      </div>
+      <div class="overview-help">Esc 关闭 · 点击跳转</div>
+    </div>
+    <div class="overview-grid" id="overviewGrid"></div>
+  </div>
+
+  <script>
+    const deck = document.getElementById('deck');
+    const slides = Array.from(document.querySelectorAll('.slide'));
+    const nav = document.getElementById('nav');
+    const overview = document.getElementById('overview');
+    const overviewGrid = document.getElementById('overviewGrid');
+    let current = 0;
+    let overviewOpen = false;
+
+    slides.forEach((_, i) => {
+      const b = document.createElement('button');
+      b.className = 'dot';
+      b.setAttribute('aria-label', `Go to slide ${i + 1}`);
+      b.addEventListener('click', () => go(i));
+      nav.appendChild(b);
+    });
+
+    const slideTitles = slides.map((slide, index) => {
+      const title = slide.dataset.title || slide.querySelector('h1,h2')?.textContent || `Slide ${index + 1}`;
+      return title.replace(/\s+/g, ' ').trim();
+    });
+
+    slides.forEach((slide, index) => {
+      const page = slide.querySelector('.chrome span:last-child');
+      if (page) page.textContent = `${String(index + 1).padStart(2, '0')} / ${String(slides.length).padStart(2, '0')}`;
+    });
+
+    function buildOverview() {
+      overviewGrid.innerHTML = '';
+      slides.forEach((slide, i) => {
+        const card = document.createElement('div');
+        const type = slide.classList.contains('accent')
+          ? 'accent'
+          : slide.classList.contains('dark')
+            ? 'dark'
+            : 'light';
+        card.className = `overview-card ${i === current ? 'active' : ''}`;
+        card.setAttribute('role', 'button');
+        card.setAttribute('tabindex', '0');
+        card.setAttribute('aria-label', `Go to slide ${i + 1}: ${slideTitles[i]}`);
+
+        const thumb = document.createElement('div');
+        thumb.className = `overview-thumb ${type === 'dark' ? 'is-dark' : type === 'accent' ? 'is-accent' : ''}`;
+        const clone = slide.cloneNode(true);
+        clone.removeAttribute('id');
+        clone.setAttribute('aria-hidden', 'true');
+        thumb.appendChild(clone);
+
+        const label = document.createElement('div');
+        label.className = 'overview-label';
+        label.innerHTML = `
+          <span class="idx">${String(i + 1).padStart(2, '0')} / ${String(slides.length).padStart(2, '0')}</span>
+          <span class="name">${slideTitles[i]}</span>
+          <span class="type">${type}</span>
+        `;
+
+        const activate = () => {
+          closeOverview();
+          go(i);
+        };
+        card.addEventListener('click', activate);
+        card.addEventListener('keydown', (event) => {
+          if (event.key === 'Enter' || event.key === ' ') {
+            event.preventDefault();
+            activate();
+          }
+        });
+        card.appendChild(thumb);
+        card.appendChild(label);
+        overviewGrid.appendChild(card);
+      });
+    }
+
+    function go(index) {
+      current = Math.max(0, Math.min(slides.length - 1, index));
+      document.body.dataset.slide = String(current);
+      nav.querySelectorAll('.dot').forEach((d, i) => d.classList.toggle('active', i === current));
+      overviewGrid.querySelectorAll('.overview-card').forEach((d, i) => d.classList.toggle('active', i === current));
+      document.body.dataset.theme = slides[current].classList.contains('accent')
+        ? 'accent'
+        : slides[current].classList.contains('dark')
+          ? 'dark'
+          : 'light';
+    }
+
+    function openOverview() {
+      overviewOpen = true;
+      buildOverview();
+      overview.classList.add('open');
+      overview.setAttribute('aria-hidden', 'false');
+      const active = overviewGrid.querySelector('.overview-card.active');
+      if (active) active.scrollIntoView({ block: 'center', inline: 'nearest' });
+    }
+
+    function closeOverview() {
+      overviewOpen = false;
+      overview.classList.remove('open');
+      overview.setAttribute('aria-hidden', 'true');
+    }
+
+    function toggleOverview() {
+      overviewOpen ? closeOverview() : openOverview();
+    }
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape') {
+        toggleOverview();
+        return;
+      }
+      if (overviewOpen) return;
+      if (event.key === 'ArrowRight' || event.key === ' ') go(current + 1);
+      if (event.key === 'ArrowLeft') go(current - 1);
+      if (event.key === 'Home') go(0);
+      if (event.key === 'End') go(slides.length - 1);
+    });
+
+    let startX = null;
+    document.addEventListener('pointerdown', (event) => { startX = event.clientX; });
+    document.addEventListener('pointerup', (event) => {
+      if (startX === null) return;
+      const dx = event.clientX - startX;
+      if (Math.abs(dx) > 60) go(current + (dx < 0 ? 1 : -1));
+      startX = null;
+    });
+
+    const initialSlide = Number.parseInt(new URLSearchParams(window.location.search).get('slide') || '1', 10) - 1;
+    go(Number.isFinite(initialSlide) ? initialSlide : 0);
+  </script>
+</body>
+</html>
