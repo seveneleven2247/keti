@@ -1,0 +1,42 @@
+.site-back-link {
+  position: fixed;
+  top: 16px;
+  left: 16px;
+  z-index: 100000;
+  min-height: 40px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid rgba(15, 23, 42, .16);
+  border-radius: 999px;
+  padding: 0 14px;
+  background: rgba(255, 255, 255, .92);
+  color: #111827;
+  box-shadow: 0 12px 30px rgba(15, 23, 42, .16);
+  font: 800 14px/1.1 Inter, "Noto Sans SC", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+  letter-spacing: 0;
+  text-decoration: none;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.site-back-link:hover,
+.site-back-link:focus-visible {
+  background: #111827;
+  color: #ffffff;
+  outline: none;
+}
+
+.site-back-link:focus-visible {
+  box-shadow: 0 0 0 4px rgba(37, 99, 235, .35), 0 12px 30px rgba(15, 23, 42, .16);
+}
+
+@media (max-width: 640px) {
+  .site-back-link {
+    top: 10px;
+    left: 10px;
+    min-height: 36px;
+    padding: 0 12px;
+    font-size: 13px;
+  }
+}
